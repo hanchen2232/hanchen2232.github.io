@@ -1,0 +1,8 @@
+baseURL = 'https://hanchen2232.github.io/'
+title = 'mybolg'
+locale = 'zh-CN'
+defaultContentLanguage = 'zh-cn'
+timeZone = 'Asia/Shanghai'
+
+[permalinks.page]
+  posts = '/:year/:month/:day/:contentbasename/'
