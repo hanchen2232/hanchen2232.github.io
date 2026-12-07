@@ -1,13 +1,38 @@
 # mybolg
 
-使用 Hugo 构建的博客，发布在 [GitHub Pages](https://hanchen2232.github.io/)。文章保存在 `content/posts/`。
+A Hexo blog using the default Landscape theme.
 
-## 本地开发
+Published at: https://hanchen2232.github.io/
 
-安装 [Hugo](https://gohugo.io/installation/) 后，在项目根目录运行 `hugo server`。运行 `hugo build --gc --minify` 会把站点生成到 `public/`。
+## Local Development
 
-## 部署与备份
+This environment did not have Node.js installed globally, so a local Node.js runtime was placed in `.tools/` and ignored by git.
 
-仓库的 **Settings → Pages → Source** 选择 **GitHub Actions**。推送到 `main` 后，`.github/workflows/pages.yml` 会构建并发布站点。
+```bash
+export PATH="$PWD/.tools/bin:$PATH"
+npm install
+npm run server
+```
 
-迁移前的 Hexo 源码保存在 [`codex/hexo-backup-2026-12-07`](https://github.com/hanchen2232/hanchen2232.github.io/tree/codex/hexo-backup-2026-12-07) 分支。
+Then open the local URL printed by Hexo, usually `http://localhost:4000`.
+
+## Build
+
+```bash
+export PATH="$PWD/.tools/bin:$PATH"
+npm run clean
+npm run build
+```
+
+The generated static site is written to `public/`.
+
+## GitHub Pages Notes
+
+This repository is configured for the GitHub Pages user site:
+
+```yaml
+url: https://hanchen2232.github.io
+root: /
+```
+
+GitHub Actions builds the Hexo site and deploys the generated `public/` directory to GitHub Pages.
